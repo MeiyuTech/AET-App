@@ -5,8 +5,7 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
-import { migrationEnabled } from '@/app/(frontend)/(aet-app)/utils/migration'
-import CRMMigrationNotice, { crmTools } from './components/CRMMigrationNotice'
+import { crmTools } from './tools'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
@@ -28,8 +27,6 @@ export default async function CRMPage() {
   if (!user) {
     redirect(`/admin/login?redirect=${encodeURIComponent('/admin/CRM')}`)
   }
-
-  if (migrationEnabled()) return <CRMMigrationNotice />
 
   let dataFilter = 'office.eq.utopia'
   switch (user.email) {
