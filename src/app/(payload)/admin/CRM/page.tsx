@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+import { migrationEnabled } from '@/app/(frontend)/(aet-app)/utils/migration'
+import CRMMigrationNotice, { crmTools } from './components/CRMMigrationNotice'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
@@ -26,7 +28,8 @@ export default async function CRMPage() {
   if (!user) {
     redirect(`/admin/login?redirect=${encodeURIComponent('/admin/CRM')}`)
   }
-  // console.log('user:', user)
+
+  if (migrationEnabled()) return <CRMMigrationNotice />
 
   let dataFilter = 'office.eq.utopia'
   switch (user.email) {
@@ -54,29 +57,13 @@ export default async function CRMPage() {
 
       {/* Action Buttons */}
       <div className="flex gap-2 mb-8">
-        <Button asChild>
-          <Link href="/admin/CRM/create-payment-link" target="_blank">
-            Manually Create Payment Link
-          </Link>
-        </Button>
-
-        <Button asChild>
-          <Link href="/admin/CRM/import-order" target="_blank">
-            Import Orders
-          </Link>
-        </Button>
-
-        <Button asChild>
-          <Link href="/admin/CRM/gpa-calculator" target="_blank">
-            GPA Calculator
-          </Link>
-        </Button>
-
-        <Button asChild>
-          <Link href="/admin/CRM/degree-equivalency-tool" target="_blank">
-            Degree Equivalency AI Tester
-          </Link>
-        </Button>
+        {crmTools.map(({ href, label }) => (
+          <Button asChild key={href}>
+            <Link href={href} target="_blank">
+              {label}
+            </Link>
+          </Button>
+        ))}
       </div>
 
       {/* Tabs for Applications and Payments */}

@@ -140,3 +140,65 @@
     padding-inline: 14px;
   }
 }
+
+/* The staff layout reserves 128px above its content and has no public header. */
+.background.crm {
+  margin-top: -128px;
+  min-height: 100svh;
+  font-size: 16px;
+}
+
+.crm .card {
+  padding-bottom: 32px;
+}
+
+.crm h1 {
+  margin: 0;
+}
+
+.tools {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #dce8f7;
+  text-align: left;
+}
+
+.tools h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #102f54;
+}
+
+.tools > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px 12px;
+}
+
+.tools a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #084e9e;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 8px;
+  background: #f3f8ff;
+}
+
+.tools a:hover {
+  background: #e3efff;
+}
+
+.tools svg {
+  flex-shrink: 0;
+}
+
+.tools svg:last-child {
+  margin-left: auto;
+}

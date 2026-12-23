@@ -2,6 +2,9 @@ import type { Locale } from '@/i18n'
 import { z } from 'zod'
 
 const origin = 'https://www.americantranslationservice.com'
+// Staff pages always use the unprefixed English route.
+export const newCrmUrl = new URL('/admin/CRM', origin).href
+
 const prefixes = { en: '', zh: '/zh', es: '/es' }
 const applicationIdSchema = z.string().uuid()
 
