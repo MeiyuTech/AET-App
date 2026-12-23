@@ -8,6 +8,7 @@ import React from 'react'
 // import { Footer } from '@/Footer/Component'
 // import { Header } from '@/Header/Component'
 import Header from '@/app/(frontend)/(aet-app)/components/Header'
+import { migrationEnabled } from './(aet-app)/utils/migration'
 import Footer from '@/app/(frontend)/(aet-app)/components/Footer'
 import { Toaster } from '@/components/ui/toaster'
 import { I18nProvider } from '@/providers/I18nProvider'
@@ -53,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <I18nProvider>
           {/* <Header /> */}
-          <Header />
+          <Header migration={migrationEnabled()} />
           <main className="pt-[32px]">{children}</main>
           {/* <Footer /> */}
           <Footer />

@@ -1,3 +1,5 @@
+import MigrationNotice from '@/app/(frontend)/(aet-app)/components/MigrationNotice'
+import { migrationEnabled } from '@/app/(frontend)/(aet-app)/utils/migration'
 import { createClient } from '@/app/(frontend)/(aet-app)/utils/supabase/server'
 import DegreeEquivalencySuccessContent from './SuccessContent'
 
@@ -9,6 +11,9 @@ interface PageProps {
 
 export default async function DegreeEquivalencySuccessPage({ searchParams }: PageProps) {
   const { applicationId } = await searchParams
+  if (migrationEnabled()) {
+    return <MigrationNotice kind="results" applicationId={applicationId} />
+  }
 
   if (!applicationId) {
     return null

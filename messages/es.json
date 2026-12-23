@@ -1,4 +1,41 @@
 {
+  "migration": {
+    "alreadyApplied": "¿Ya envió su solicitud?",
+    "checkStatus": "Consultar estado",
+    "home": {
+      "title": "Nos hemos mudado",
+      "description": "En nuestro nuevo sitio web puede iniciar una solicitud o consultar el estado de una que ya envió.",
+      "action": "Iniciar una solicitud"
+    },
+    "evaluation": {
+      "title": "Evaluación de credenciales",
+      "description": "El formulario está en nuestro nuevo sitio web. Si ya envió su solicitud, no necesita volver a enviarla.",
+      "action": "Iniciar mi solicitud"
+    },
+    "pre-evaluation": {
+      "title": "Preevaluación de títulos",
+      "description": "La herramienta de preevaluación está en nuestro nuevo sitio web. Si ya envió su solicitud, puede consultar su estado allí.",
+      "action": "Iniciar una preevaluación"
+    },
+    "status": {
+      "title": "Estado de su solicitud",
+      "description": "Ya puede consultar el estado de su solicitud en nuestro nuevo sitio web. El enlace incluye su número de solicitud.",
+      "action": "Ver mi solicitud",
+      "lookup": "Ingrese su número de solicitud en nuestro nuevo sitio web para consultar el estado. Lo encontrará en su correo de confirmación."
+    },
+    "results": {
+      "title": "Su preevaluación",
+      "description": "Consulte el estado y los resultados de su preevaluación en nuestro nuevo sitio web cuando estén disponibles. El enlace incluye su número de solicitud.",
+      "action": "Ver mi preevaluación",
+      "lookup": "Ingrese su número de solicitud en nuestro nuevo sitio web para consultar el estado y ver los resultados cuando estén disponibles."
+    },
+    "checkout": {
+      "title": "Estado de su pago",
+      "description": "Esta página ya no acepta pagos. Revise su saldo en nuestro nuevo sitio web antes de volver a pagar.",
+      "action": "Ver mi solicitud",
+      "lookup": "Ingrese su número de solicitud en nuestro nuevo sitio web para verificar su saldo antes de realizar otro pago."
+    }
+  },
   "navigation": {
     "home": "Inicio",
     "evaluation": "Evaluación",

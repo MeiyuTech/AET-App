@@ -11,27 +11,34 @@ interface I18nProviderProps {
 }
 
 function MessagesProvider({ children }: { children: React.ReactNode }) {
-  const { locale } = useLanguage()
+  const { locale, isLoading } = useLanguage()
   const [messages, setMessages] = useState<Record<string, any> | null>(null)
 
   useEffect(() => {
-    // 动态加载消息文件
+    // Wait for the saved locale and ignore a previous language's late response.
+    if (isLoading) return
+    let active = true
+
     import(`../../messages/${locale}.json`)
       .then((module) => {
-        setMessages(module.default)
+        if (active) setMessages(module.default)
       })
       .catch((error) => {
+        if (!active) return
         console.error(`Failed to load messages for locale ${locale}:`, error)
         // 回退到默认语言
         import(`../../messages/en.json`)
           .then((module) => {
-            setMessages(module.default)
+            if (active) setMessages(module.default)
           })
           .catch((fallbackError) => {
             console.error('Failed to load fallback messages:', fallbackError)
           })
       })
-  }, [locale])
+    return () => {
+      active = false
+    }
+  }, [isLoading, locale])
 
   if (!messages) {
     // 在消息加载时显示加载状态

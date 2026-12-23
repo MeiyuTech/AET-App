@@ -1,0 +1,142 @@
+.background {
+  margin-top: -32px;
+  min-height: calc(100svh - 101px);
+  padding: 48px 20px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 0 0, #deeeff, transparent 54%),
+    radial-gradient(ellipse at 100% 100%, #e1efff, transparent 55%), #f5f9ff;
+}
+
+.card {
+  width: min(100%, 660px);
+  padding: 44px 48px 52px;
+  border: 1px solid #dce8f7;
+  border-radius: 24px;
+  background: white;
+  text-align: center;
+  box-shadow:
+    0 16px 48px -16px rgb(22 68 120 / 16%),
+    0 3px 8px rgb(22 68 120 / 3%);
+}
+
+.illustration {
+  width: min(100%, 248px);
+  aspect-ratio: 2;
+  margin: 0 auto 24px;
+  background: url('/portal-move.svg') center / contain no-repeat;
+}
+
+.card h1 {
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.032em;
+  color: #102f54;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 475px;
+  margin: 16px auto 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #465d76;
+  text-wrap: pretty;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid;
+  border-radius: 10px;
+  color: #084e9e;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background-color 150ms ease;
+}
+
+.primary {
+  background: #0758b9;
+  border-color: #0758b9;
+  color: white;
+  box-shadow: 0 3px 6px rgb(7 88 185 / 14%);
+}
+
+.primary svg {
+  flex-shrink: 0;
+}
+
+.primary:hover {
+  background: #00438f;
+}
+
+.secondary {
+  border-color: #a3c2e5;
+}
+
+.secondary:hover {
+  background: #edf6ff;
+}
+
+.card a:focus-visible {
+  outline: 3px solid #4687cf;
+  outline-offset: 4px;
+}
+
+.existing {
+  margin-top: 24px;
+  color: #465d76;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.existing a {
+  color: #0758b9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .background {
+    padding: 32px 16px;
+  }
+
+  .card {
+    padding: 32px 22px 36px;
+    border-radius: 18px;
+  }
+
+  .illustration {
+    width: 196px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .primary,
+  .secondary {
+    padding-inline: 14px;
+  }
+}

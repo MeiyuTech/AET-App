@@ -1,3 +1,4 @@
+import { migrationEnabled, migrationMessage } from '../../../utils/migration'
 import { NextResponse } from 'next/server'
 import { Stripe } from 'stripe'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -5,10 +6,6 @@ import { getStripeConfig } from '../../../utils/stripe/config'
 import { createClient } from '../../../utils/supabase/server'
 
 export async function POST(request: Request) {
-  const stripeConfig = await getStripeConfig()
-  const stripe = new Stripe(stripeConfig.secretKey)
-  const currentUrl = getServerSideURL()
-
   try {
     const body = await request.json()
 
@@ -18,6 +15,15 @@ export async function POST(request: Request) {
       applicationId,
       description = 'Customized Service Payment',
     } = body
+
+    const hasApplicationId = applicationId && applicationId !== 'null'
+    if (hasApplicationId && migrationEnabled()) {
+      return NextResponse.json({ error: migrationMessage }, { status: 410 })
+    }
+
+    const stripeConfig = await getStripeConfig()
+    const stripe = new Stripe(stripeConfig.secretKey)
+    const currentUrl = getServerSideURL()
 
     // Calculate Stripe Fee (2.9% + $0.30)
     const totalAmount = (amount + 0.3) / (1 - 0.029)
@@ -41,8 +47,6 @@ export async function POST(request: Request) {
       unit_amount: unitAmount,
       currency: currency,
     })
-
-    const hasApplicationId = applicationId && applicationId !== 'null'
 
     const afterCompletion = hasApplicationId
       ? {

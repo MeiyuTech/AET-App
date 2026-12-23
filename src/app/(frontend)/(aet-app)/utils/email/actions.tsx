@@ -1,5 +1,6 @@
 'use server'
 
+import { migrationEnabled } from '../migration'
 import React from 'react'
 import { render } from '@react-email/render'
 
@@ -102,7 +103,7 @@ export async function sendApplicationConfirmationEmail(applicationId: string) {
   console.log('Due amount:', dueAmount)
 
   let paymentLink = ''
-  if (dueAmount != 'Due amount is not set yet') {
+  if (!migrationEnabled() && dueAmount != 'Due amount is not set yet') {
     const dueAmountNumber = parseFloat(dueAmount.replace('$', ''))
     const response = await createPaymentLink(dueAmountNumber, applicationId)
     const data = await response.json()
@@ -253,7 +254,7 @@ export async function sendDueAmountChangeEmail(applicationId: string) {
   }
 
   let paymentLink = ''
-  if (!applicationData.due_amount) {
+  if (!migrationEnabled() && !applicationData.due_amount) {
     const response = await createPaymentLink(applicationData.due_amount, applicationId)
     const data = await response.json()
     paymentLink = data.url

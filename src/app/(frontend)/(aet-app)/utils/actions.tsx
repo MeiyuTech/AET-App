@@ -1,5 +1,6 @@
 'use server'
 
+import { requireLegacyApplications } from './migration'
 import { createClient } from './supabase/server'
 import { FormData, ApplicationData } from '../components/FCEApplicationForm/types'
 import { formatUtils } from '../components/FCEApplicationForm/utils'
@@ -36,6 +37,7 @@ export async function getFCEApplicationEmail(applicationId: string) {
  * @throws - Error if failed to submit application
  */
 export async function submitAETCoreApplication(formData: DegreeEquivalencyFormData) {
+  requireLegacyApplications()
   try {
     const client = await createClient()
 
@@ -132,6 +134,7 @@ export async function submitAETCoreApplication(formData: DegreeEquivalencyFormDa
  * @throws - Error if failed to submit application
  */
 export async function submitAETApplication(formData: FormData) {
+  requireLegacyApplications()
   try {
     const client = await createClient()
 

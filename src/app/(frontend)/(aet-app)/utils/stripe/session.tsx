@@ -1,5 +1,6 @@
 'use server'
 
+import { requireLegacyApplications } from '../migration'
 import { getServerSideURL } from '@/utilities/getURL'
 import { Stripe } from 'stripe'
 import { getStripeConfig } from './config'
@@ -10,6 +11,7 @@ interface NewSessionOptions {
 }
 
 export const postStripeSession = async ({ priceId, applicationId }: NewSessionOptions) => {
+  requireLegacyApplications()
   const stripeConfig = await getStripeConfig()
   const stripe = new Stripe(stripeConfig.secretKey)
   const currentUrl = getServerSideURL()

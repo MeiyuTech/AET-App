@@ -41,7 +41,7 @@ const languages = [
   { code: 'es' as Locale, name: 'Español', display: 'ES' },
 ]
 
-export default function Header() {
+export default function Header({ migration = false }: { migration?: boolean }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const t = useTranslations()
   const { locale, setLocale } = useLanguage()
@@ -122,7 +122,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white">
-      <div className="container mx-auto px-8 lg:px-16">
+      <div
+        className={`container mx-auto ${migration ? 'px-4 md:px-8 xl:px-16' : 'px-8 lg:px-16'}`}
+      >
         <div className="flex h-[100px] items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
@@ -131,13 +133,13 @@ export default function Header() {
               alt="American Education and Translation Services Logo"
               width={400}
               height={80}
-              className="h-20 w-auto"
+              className={migration ? 'h-auto w-auto max-h-20' : 'h-20 w-auto'}
               priority
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex lg:items-center lg:space-x-6">
+          <div className={`hidden items-center space-x-6 ${migration ? 'xl:flex' : 'lg:flex'}`}>
             {/* Language Selector */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -231,7 +233,7 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center lg:hidden">
+          <div className={`flex items-center ${migration ? 'xl:hidden' : 'lg:hidden'}`}>
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="sm">

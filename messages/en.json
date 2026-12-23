@@ -1,4 +1,41 @@
 {
+  "migration": {
+    "alreadyApplied": "Already applied?",
+    "checkStatus": "Check application status",
+    "home": {
+      "title": "We’ve moved to a new website",
+      "description": "Start a new application or use your original application ID to check your progress.",
+      "action": "Start an application"
+    },
+    "evaluation": {
+      "title": "Credential evaluation",
+      "description": "The application form is now on our new website. If you’ve already applied, there’s no need to apply again.",
+      "action": "Start your application"
+    },
+    "pre-evaluation": {
+      "title": "Degree pre-evaluation",
+      "description": "Our degree pre-evaluation tool has moved to our new website. If you’ve already applied, you can check your status there.",
+      "action": "Start a pre-evaluation"
+    },
+    "status": {
+      "title": "Check your application status",
+      "description": "You can now track your application on our new website. Your application ID is included in the link below.",
+      "action": "View application status",
+      "lookup": "Enter your original application ID on our new website to check your status. You’ll find it in your confirmation email."
+    },
+    "results": {
+      "title": "Your pre-evaluation",
+      "description": "Track your pre-evaluation on our new website and view the results when they’re ready. The link includes your application ID.",
+      "action": "View my pre-evaluation",
+      "lookup": "Enter your original application ID on our new website to check your progress and view your results when they’re ready."
+    },
+    "checkout": {
+      "title": "Check your payment status",
+      "description": "This page no longer accepts payments. Check your balance on our new website before paying again.",
+      "action": "View application status",
+      "lookup": "Enter your original application ID on our new website to check your balance before making another payment."
+    }
+  },
   "navigation": {
     "home": "Home",
     "evaluation": "Evaluation",

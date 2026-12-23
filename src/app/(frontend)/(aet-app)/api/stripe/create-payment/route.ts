@@ -1,9 +1,14 @@
+import { migrationEnabled, migrationMessage } from '../../../utils/migration'
 import { NextResponse } from 'next/server'
 import { Stripe } from 'stripe'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getStripeConfig } from '../../../utils/stripe/config'
 
 export async function POST(request: Request) {
+  if (migrationEnabled()) {
+    return NextResponse.json({ error: migrationMessage }, { status: 410 })
+  }
+
   const stripeConfig = await getStripeConfig()
   const stripe = new Stripe(stripeConfig.secretKey)
   const currentUrl = getServerSideURL()

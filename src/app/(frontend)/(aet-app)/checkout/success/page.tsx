@@ -1,3 +1,4 @@
+import { migrationEnabled } from '../../utils/migration'
 import { notFound } from 'next/navigation'
 import { createClient } from '../../utils/supabase/server'
 import { SuccessMessage } from '../../components/Checkout/SuccessMessage'
@@ -46,7 +47,11 @@ const SuccessPage = async ({ searchParams }: SuccessPageProps) => {
 
   return (
     <div className="p-4">
-      <SuccessMessage applicationData={applicationData} applicationId={applicationId} />
+      <SuccessMessage
+        applicationData={applicationData}
+        applicationId={applicationId}
+        useNewWebsite={migrationEnabled()}
+      />
     </div>
   )
 }

@@ -1,5 +1,7 @@
 'use client'
 
+import { useLanguage } from '@/contexts/LanguageContext'
+import { newWebsiteUrl } from '../../utils/newWebsite'
 import { Card } from '@/components/ui/card'
 import Link from 'next/link'
 import { getPaymentStatusColor } from '../../utils/statusColors'
@@ -8,9 +10,19 @@ import { ApplicationData } from '../FCEApplicationForm/types'
 interface SuccessMessageProps {
   applicationData: ApplicationData
   applicationId: string
+  useNewWebsite?: boolean
 }
 
-export function SuccessMessage({ applicationData, applicationId }: SuccessMessageProps) {
+export function SuccessMessage({
+  applicationData,
+  applicationId,
+  useNewWebsite,
+}: SuccessMessageProps) {
+  const { locale } = useLanguage()
+  const statusUrl = useNewWebsite
+    ? newWebsiteUrl(locale, 'status', applicationId).href
+    : `/status?applicationId=${applicationId}`
+
   return (
     <div className="text-center max-w-2xl mx-auto p-6">
       <br />
@@ -38,7 +50,7 @@ export function SuccessMessage({ applicationData, applicationId }: SuccessMessag
       </p>
 
       <Link
-        href={`/status?applicationId=${applicationId}`}
+        href={statusUrl}
         className="text-blue-600 hover:text-blue-800 underline text-sm"
         target="_blank"
         rel="noopener noreferrer"

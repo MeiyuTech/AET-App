@@ -1,3 +1,5 @@
+import MigrationNotice from '@/app/(frontend)/(aet-app)/components/MigrationNotice'
+import { migrationEnabled } from '@/app/(frontend)/(aet-app)/utils/migration'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import StatusCheck from '../components/StatusCheck'
@@ -21,6 +23,9 @@ interface PageProps {
 
 export default async function StatusPage({ searchParams }: PageProps) {
   const { applicationId } = await searchParams
+  if (migrationEnabled()) {
+    return <MigrationNotice kind="status" applicationId={applicationId} />
+  }
 
   return (
     <div className="container mx-auto py-2">
