@@ -2,6 +2,7 @@
 
 import { migrationEnabled } from '../migration'
 import React from 'react'
+import { Resend } from 'resend'
 import { render } from '@react-email/render'
 
 import { ApplicationConfirmationEmail } from '../../components/Email/templates/ApplicationConfirmation/ApplicationConfirmationEmail'
@@ -203,20 +204,27 @@ export async function sendPaymentConfirmationEmail(
     throw new Error('Application email not found')
   }
 
-  try {
-    const { success: emailSuccess, message: sendEmailMessage } = await resendEmail({
+  // Payload's adapter does not forward Resend's idempotency option. Keep
+  // the same sender and recipients when retrying a payment confirmation.
+  const { RESEND_API_KEY, RESEND_DEFAULT_FROM_NAME, RESEND_DEFAULT_FROM_ADDRESS } = process.env
+  if (!RESEND_API_KEY || !RESEND_DEFAULT_FROM_NAME || !RESEND_DEFAULT_FROM_ADDRESS) {
+    throw new Error('Payment email configuration missing')
+  }
+  const { error } = await new Resend(RESEND_API_KEY).emails.send(
+    {
+      from: RESEND_DEFAULT_FROM_NAME + ' <' + RESEND_DEFAULT_FROM_ADDRESS + '>',
       to: applicationData.email,
-      cc: getCCAddress(applicationData.office, applicationData.email),
-      bcc: process.env.RESEND_DEFAULT_BCC_ADDRESS!,
+      cc:
+        getCCAddress(applicationData.office, applicationData.email) ||
+        process.env.RESEND_DEFAULT_CC_ADDRESS,
+      bcc: process.env.RESEND_DEFAULT_BCC_ADDRESS,
       subject: 'AET Services Payment Confirmation',
       html: paymentConfirmationEmailHTML,
-    })
-
-    return { success: emailSuccess, message: sendEmailMessage }
-  } catch (error) {
-    console.error('Failed to send payment confirmation email:', error)
-    throw error
-  }
+    },
+    { idempotencyKey: 'aet-app-confirmation-' + paymentId }
+  )
+  if (error) throw new Error('Payment confirmation delivery failed')
+  return { success: true, message: 'Email sent successfully' }
 }
 
 /**

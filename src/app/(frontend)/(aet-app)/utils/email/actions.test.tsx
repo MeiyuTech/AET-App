@@ -1,11 +1,22 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { resendEmail, getApplicationConfirmationEmailHTML } from './actions'
+import {
+  resendEmail,
+  getApplicationConfirmationEmailHTML,
+  sendPaymentConfirmationEmail,
+} from './actions'
 import { getPayload } from 'payload'
 import { render } from '@react-email/render'
 import { ApplicationConfirmationEmail } from '../../components/Email/templates/ApplicationConfirmation/ApplicationConfirmationEmail'
 import { ApplicationData } from '../../components/FCEApplicationForm/types'
 import { EmailOptions } from './config'
 import React from 'react'
+
+const send = vi.hoisted(() => vi.fn())
+vi.mock('resend', () => ({
+  Resend: class {
+    emails = { send }
+  },
+}))
 
 // Mock dependencies
 vi.mock('payload', () => ({
@@ -41,7 +52,9 @@ describe('Email Actions', () => {
     process.env.RESEND_DEFAULT_BCC_ADDRESS = 'bcc@example.com'
 
     // Mock getPayload to return our mock payload instance
-    vi.mocked(getPayload).mockResolvedValue(mockPayload as any)
+    vi.mocked(getPayload).mockResolvedValue(
+      mockPayload as unknown as Awaited<ReturnType<typeof getPayload>>
+    )
   })
 
   afterEach(() => {
@@ -142,6 +155,31 @@ describe('Email Actions', () => {
     })
   })
 
+  it('uses one Resend key for a receipt across retries and preserves the office recipients', async () => {
+    process.env.RESEND_API_KEY = 'test-only'
+    const app = { office: 'Miami', email: 'payer@example.invalid' } as ApplicationData
+    const notify = () =>
+      sendPaymentConfirmationEmail('app', app, '2026-01-01', '120.00', 'pi_test', '2026-01-08')
+    send
+      .mockResolvedValueOnce({ error: { name: 'temporary' } })
+      .mockResolvedValueOnce({ data: { id: 'mock' } })
+    await expect(notify()).rejects.toThrow('Payment confirmation delivery failed')
+    await expect(notify()).resolves.toMatchObject({ success: true })
+    for (const [payload, options] of send.mock.calls) {
+      expect(payload).toMatchObject({
+        from: 'Test Sender <test@example.com>',
+        to: app.email,
+        cc: ['info@americantranslationservice.com'],
+        bcc: 'bcc@example.com',
+        subject: 'AET Services Payment Confirmation',
+        html: '<div>Mocked HTML</div>',
+      })
+      expect(options).toEqual({ idempotencyKey: 'aet-app-confirmation-pi_test' })
+    }
+    expect(send).toHaveBeenCalledTimes(2)
+    expect(mockPayload.sendEmail).not.toHaveBeenCalled()
+  })
+
   describe('getApplicationConfirmationEmailHTML', () => {
     it('should generate HTML for application confirmation email', async () => {
       // Arrange
@@ -178,6 +216,7 @@ describe('Email Actions', () => {
       expect(createElementSpy).toHaveBeenCalledWith(ApplicationConfirmationEmail, {
         applicationId,
         application,
+        paymentLink: 'https://app.americantranslationservice.com/status?applicationId=test-123',
       })
 
       // Check that render was called and returned the expected result
